@@ -201,6 +201,13 @@
                                     <p>Orthogonally, Bateson tells us that the term &ldquo;information&rdquo; is any difference that makes a difference (maybe it was MacKay or something&mdash;not sure). And, yeah, sure, I get that most academic writing, even when it is accessible, has an audience that is highly specialized, and finds diversity by way of being disciplined by the discipline&mdash;if you catch my drift (vroom vroom). Nevertheless, I wouldn&#39;t be surprised if the fanaticism with accessibility hampers diversity by formalizing such conventions even across disciplinary writing conventions.</p>
                                     <p>Warner&#39;s text reminded me of that thought. Prioritizing ideas, perhaps even at the expense of clarity&mdash;Thank God, someone said it! Yet, taking a step back to, like Professor X, summon our metacognitive powers, Warner also reminds me of a troubling pattern which is particularly prevalent in the humanities. We claim to be so critical and yet fall into monolithic conclusions in our &ldquo;critical thinking.&rdquo; &ldquo;AI bad,&rdquo; &ldquo;AI stops our thinking for sure,&rdquo; &ldquo;bla bla bla,&rdquo; and not only with AI. The root of &ldquo;criticism,&rdquo; or the Proto-Indo-European <em>krei</em> (womp, womp!), is related to the concept of separating, discerning, splitting, and difference. Going back to Bateson, it has to do with the genration of information. If we are so lucid in our moralized conclusions, be they in writing, knowledge production, or politics, then where the hellie is the &ldquo;difference&rdquo; that makes a difference?</p>
                                     <p>(anyways, the real q tho is &ldquo;was this written by AI?&rdquo; -- how the Gemini MX-2200)</p>
+                                    <div class="ai-poll" id="ai-poll">
+                                        <div class="ai-poll-buttons">
+                                            <button type="button" data-answer="yes" onclick="voteAiGuess('yes')">Yes</button>
+                                            <button type="button" data-answer="no" onclick="voteAiGuess('no')">No</button>
+                                        </div>
+                                        <p class="ai-poll-status" id="ai-poll-status" hidden></p>
+                                    </div>
                                 </article>
                             </div>
                         </details>
@@ -280,8 +287,22 @@
         </div>
     </div>
 
+    <!-- Vote cookie consent (Scriptura AI poll; logic in assets/js/ai-poll.js) -->
+    <div id="vote-consent-modal" class="cv-modal" style="display:none;" onclick="if (event.target === this) declineVoteConsent()">
+        <div class="cv-box" role="dialog" aria-modal="true" aria-labelledby="vote-consent-title">
+            <button type="button" class="cv-close" onclick="declineVoteConsent()" aria-label="Close">&times;</button>
+            <h2 id="vote-consent-title" class="cv-title">Accept a cookie to vote</h2>
+            <p>To cast your Yes or No vote, please accept <strong>analytics cookies</strong> used to count poll responses in Google Analytics. You can decline without voting, or accept to continue.</p>
+            <div class="cv-consent-buttons">
+                <button type="button" onclick="acceptVoteConsent()">Accept and vote</button>
+                <button type="button" class="cv-consent-decline" onclick="declineVoteConsent()">Decline</button>
+            </div>
+        </div>
+    </div>
+
     <script src="assets/js/news-ticker.js"></script>
     <script src="assets/js/cv.js"></script>
+    <script src="assets/js/ai-poll.js"></script>
     <script>
         window.addEventListener('load', function() {
             document.body.classList.remove('is-preload');

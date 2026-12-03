@@ -1752,9 +1752,56 @@ section:last-child {
     margin-bottom: 1.1rem;
 }
 
-.scriptura-post p:last-child {
-    margin-bottom: 0;
+.scriptura-post > p:last-of-type {
+    margin-bottom: 1.25rem;
     color: #bbbbbb;
+}
+
+.ai-poll {
+    margin-top: 0.25rem;
+}
+
+.ai-poll-buttons {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.ai-poll-buttons button {
+    min-width: 5.5rem;
+    padding: 0.65rem 1.25rem;
+    background: #111111;
+    color: #ffffff;
+    border: 1px solid #555555;
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ai-poll-buttons button:hover:not(:disabled) {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.ai-poll-buttons button.is-selected {
+    background: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+}
+
+.ai-poll-buttons button:disabled {
+    cursor: default;
+    opacity: 0.85;
+}
+
+.ai-poll-status {
+    margin: 0.85rem 0 0;
+    color: #999999;
+    font-size: 0.85rem;
+    font-style: italic;
 }
 
 /* Longer tab label: keep the three tabs on one line on phones */

@@ -66,9 +66,12 @@
                 ad_user_data: 'denied',
                 ad_personalization: 'denied'
             });
-            gtag('event', 'cv_view');
         }
     }
+
+    // Shared with the Scriptura AI poll on tools.html
+    window.hasAnalyticsConsent = hasAnalyticsConsent;
+    window.grantAnalyticsConsent = grantAnalyticsConsent;
 
     function showConsentStep() {
         var consent = byId('cv-consent-container');
@@ -116,6 +119,7 @@
 
     window.acceptCvConsent = function () {
         grantAnalyticsConsent();
+        if (typeof gtag === 'function') gtag('event', 'cv_view');
         showVerificationStep();
     };
 
